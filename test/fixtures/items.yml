@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  giftlist: one
+  description: MyText
+  likes_count: 1
+
+two:
+  name: MyString
+  giftlist: two
+  description: MyText
+  likes_count: 1

@@ -1,0 +1,23 @@
+<h1> <%= @gift_list.title %> </h1>
+<ul>
+  <% @gift_list.items.each do |item| %>
+    <li>
+      <strong><%= item.name %></strong>: <%= item.description %> (Likes: <%= item.likes_count %>)
+    </li>
+  <% end %>
+</ul>
+
+<p>Add an item</p>
+<%= form_with model: [@gift_list, Item.new], local: true do |form| %>
+  <div>
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+  <div>
+    <%= form.label :description %>
+    <%= form.text_area :description %>
+  </div>
+  <div>
+    <%= form.submit "Add Item" %>
+  </div>
+<% end %>
