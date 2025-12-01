@@ -1,8 +1,11 @@
 <h1> <%= @gift_list.title %> </h1>
-<ul>
+
+
+<ul data-controller="like">
   <% @gift_list.items.each do |item| %>
-    <li>
-      <strong><%= item.name %></strong>: <%= item.description %> (Likes: <%= item.likes_count %>)
+    <li data-like-target="item">
+      <strong><%= item.name %></strong>: <%= item.description %> (Likes: <span data-like-target="display"> <%= item.likes_count%> </span>
+      [ <%= link_to like_item_path(item), data: {action: "click->like#indent" } do %> ❤️ <% end %> ])
     </li>
   <% end %>
 </ul>

@@ -14,4 +14,7 @@ Rails.application.routes.draw do
   resources :gift_list, only: [:index, :show] do
     resources :items, only: [:create]
   end
+  resources :items, only: [] do
+    post 'like', on: :member
+  end
 end

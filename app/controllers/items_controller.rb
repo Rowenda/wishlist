@@ -10,6 +10,15 @@ class ItemsController < ApplicationController
     end
   end
 
+  def like
+    @item = Item.find(params[:id])
+    @item.increment!(:likes_count)
+    respond_to do |format|
+      format.html { redirect_to gift_list_path(@item.gift_list), notice: 'You liked the item.' }
+      format.json { render json: { likes_count: @item.likes_count } }
+    end
+  end
+
   private
 
   def item_params
